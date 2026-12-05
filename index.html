@@ -55,7 +55,8 @@ aside.r{border-right:0;border-left:1px solid var(--line)}
 .stats span{color:var(--mute);font-size:12px}
 .srch{padding:8px 14px;border-bottom:1px solid var(--line)}
 .srch input{width:100%;font:16px Inter;background:#05080f;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
-#globe{position:relative;overflow:hidden}
+#wrap{position:relative;overflow:hidden}
+#globe{position:absolute;inset:0}
 .card{position:absolute;left:16px;bottom:16px;max-width:min(420px,calc(100% - 32px));background:rgba(11,17,28,.92);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:none;z-index:5}
 .card h3{margin:0 0 6px;font:600 16px/1.25 "Inter Tight"}
 .card p{margin:0 0 8px;color:var(--mute)}
@@ -65,9 +66,12 @@ aside.r{border-right:0;border-left:1px solid var(--line)}
 @media(max-width:1100px){.app{grid-template-columns:300px minmax(0,1fr) 340px}}
 @media(max-width:860px){
  body{overflow:auto}
- .app{display:block;height:auto}
+ .app{display:flex;flex-direction:column;height:auto}
+ #wrap{order:1}
+ aside{order:2}
+ aside.r{order:3}
  header{padding:10px 16px;min-height:56px}
- #globe{height:62vh}
+ #wrap{height:62vh}
  aside,aside.r{border:0;border-top:1px solid var(--line);max-height:none}
  .list{max-height:70vh}
 }
@@ -92,7 +96,7 @@ aside.r{border-right:0;border-left:1px solid var(--line)}
  <div class="list" id="wl"><div class="msg">A carregar o mundo…</div></div>
 </aside>
 
-<main id="globe"><div class="card" id="card"><button class="cl" id="cx" aria-label="Fechar">×</button><div id="cb"></div></div></main>
+<main id="wrap"><div id="globe"></div><div class="card" id="card"><button class="cl" id="cx" aria-label="Fechar">×</button><div id="cb"></div></div></main>
 
 <aside class="r">
  <div class="stats">
@@ -106,7 +110,7 @@ aside.r{border-right:0;border-left:1px solid var(--line)}
 </aside>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/globe.gl@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/globe.gl@2.46.2/dist/globe.gl.min.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -128,7 +132,9 @@ const L={q:true,n:true,w:true};
 
 /* globo */
 const el=$('#globe');
-const G=Globe()(el)
+let G=null;
+try{
+G=new Globe(el)
  .globeImageUrl('https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-night.jpg')
  .bumpImageUrl('https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-topology.png')
  .backgroundImageUrl('https://cdn.jsdelivr.net/npm/three-globe/example/img/night-sky.png')
@@ -141,8 +147,10 @@ G.controls().autoRotate=true;G.controls().autoRotateSpeed=.35;
 G.pointOfView({lat:30,lng:-10,altitude:2.3});
 const fit=()=>{G.width(el.clientWidth);G.height(el.clientHeight)};
 const ro=new ResizeObserver(fit);ro.observe(el);
+}catch(e){G=null;console.error(e);$('#wrap').insertAdjacentHTML('beforeend','<div class="msg" style="position:absolute;top:0">O globo 3D não carregou neste dispositivo. As listas continuam a funcionar.</div>')}
 
 function draw(){
+ if(!G)return;
  const pts=[];
  if(L.q)pts.push(...S.quake);
  if(L.n)pts.push(...S.nat);
@@ -151,8 +159,8 @@ function draw(){
  G.ringsData(L.q?S.quake.filter(d=>d.mag>=5):[]);
 }
 function show(d){
- G.controls().autoRotate=false;$('#rot').textContent='Retomar rotação';
- G.pointOfView({lat:d.lat,lng:d.lng,altitude:1.4},900);
+ if(G){G.controls().autoRotate=false;$('#rot').textContent='Retomar rotação';
+ G.pointOfView({lat:d.lat,lng:d.lng,altitude:1.4},900);}
  $('#cb').innerHTML=`<h3>${esc(d.title)}</h3><p>${esc(d.sub)}</p><a href="${esc(safeUrl(d.url))}" target="_blank" rel="noopener">Abrir fonte</a> <a class="x" href="${xs(d.xq||d.title)}" target="_blank" rel="noopener">ver no X</a>`;
  $('#card').style.display='block';
 }
@@ -232,7 +240,7 @@ $('#q').addEventListener('input',e=>{S.q=e.target.value;cryptoList()});
 
 /* camadas e controlos */
 [['#lq','q'],['#ln','n'],['#lw','w']].forEach(([id,k])=>$(id).addEventListener('change',e=>{L[k]=e.target.checked;draw()}));
-$('#rot').onclick=()=>{const c=G.controls();c.autoRotate=!c.autoRotate;$('#rot').textContent=c.autoRotate?'Pausar rotação':'Retomar rotação'};
+$('#rot').onclick=()=>{if(!G)return;const c=G.controls();c.autoRotate=!c.autoRotate;$('#rot').textContent=c.autoRotate?'Pausar rotação':'Retomar rotação'};
 
 /* ciclo de atualização: mundo a cada 5 min, cripto a cada 90 s (limites das APIs gratuitas) */
 async function run(tasks,after){
