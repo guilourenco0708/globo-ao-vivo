@@ -103,8 +103,59 @@ h1{font:800 21px/1 "Inter Tight",sans-serif;margin:0;letter-spacing:-.03em;white
 .card .cl{position:absolute;top:8px;right:8px;min-height:32px;width:32px;padding:0}
 .card .row{display:flex;gap:8px;flex-wrap:wrap}
 .card .row a{text-decoration:none}
-.lbl{font:600 12px Inter;color:#fff;background:rgba(9,13,23,.85);border:1px solid rgba(73,198,255,.6);border-radius:999px;padding:4px 10px;white-space:nowrap;max-width:220px;overflow:hidden;text-overflow:ellipsis;cursor:pointer;pointer-events:auto;transform:translate(-50%,-150%)}
 .gerr{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--mute);z-index:1}
+
+.mkr{position:relative;width:0;height:0;cursor:pointer;pointer-events:auto;transition:opacity .25s}
+.mkr i{position:absolute;left:0;top:0;width:var(--s,10px);height:var(--s,10px);margin:calc(var(--s,10px)/-2) 0 0 calc(var(--s,10px)/-2);border-radius:50%;background:var(--c);box-shadow:0 0 0 2px rgba(4,6,12,.75),0 0 14px var(--c);transition:transform .2s}
+.mkr.sq i{border-radius:3px;transform:rotate(45deg)}
+.mkr:hover i{transform:scale(1.7)}
+.mkr.sq:hover i{transform:rotate(45deg) scale(1.7)}
+.mkr.hot::before,.mkr.hot::after{content:"";position:absolute;left:0;top:0;width:var(--s,10px);height:var(--s,10px);margin:calc(var(--s,10px)/-2) 0 0 calc(var(--s,10px)/-2);border-radius:50%;border:2px solid var(--c);animation:ping 2s cubic-bezier(0,.5,.4,1) infinite;pointer-events:none}
+.mkr.hot::after{animation-delay:1s}
+@keyframes ping{from{transform:scale(1);opacity:.9}to{transform:scale(4);opacity:0}}
+.mkr b{position:absolute;left:calc(var(--s)/2 + 4px);top:-8px;font:700 11px/16px "Inter Tight";color:#fff;text-shadow:0 1px 3px #000;white-space:nowrap;pointer-events:none}
+.hov{position:fixed;z-index:9;width:300px;pointer-events:none;opacity:0;transform:translateY(6px) scale(.98);transition:opacity .16s,transform .16s;background:var(--glass2);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.hov.on{opacity:1;transform:none}
+.hov img{display:block;width:100%;height:140px;object-fit:cover;background:#141c2c}
+.hov .in{padding:11px 13px 13px}
+.hov .k{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--mute);margin-bottom:4px}
+.hov .k b{color:var(--ink)}
+.hov h4{margin:0;font:600 15px/1.32 "Inter Tight"}
+.hov p{margin:6px 0 0;font-size:13px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hov .hint{margin-top:8px;font-size:12px;color:var(--news)}
+.zoomhint{position:fixed;right:410px;bottom:16px;z-index:3;font-size:12px;color:var(--mute);padding:6px 12px}
+.coins{display:inline-flex;gap:4px;flex-wrap:wrap}
+.coin{font:600 11px Inter;color:var(--gold);background:rgba(245,196,81,.1);border:1px solid rgba(245,196,81,.35);border-radius:999px;padding:2px 8px;min-height:0;cursor:pointer}
+.coin:hover{background:rgba(245,196,81,.22)}
+.cr{cursor:pointer}
+.modal{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:rgba(2,4,10,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:16px}
+.modal.on{display:flex;animation:fd .2s}
+@keyframes fd{from{opacity:0}}
+.mbox{width:min(980px,100%);height:min(680px,100%);display:flex;flex-direction:column;background:#070b14;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:up .25s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(16px) scale(.98)}}
+.mhd{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.mhd img{width:36px;height:36px;border-radius:50%;background:#1a2336}
+.mhd h2{margin:0;font:800 22px/1.1 "Inter Tight";letter-spacing:-.02em}
+.mhd h2 span{font:500 14px Inter;color:var(--mute);margin-left:6px}
+.mpx{font:800 22px/1.1 "Inter Tight";font-variant-numeric:tabular-nums}
+.mhd .sp{flex:1}
+.tf{display:flex;gap:4px}
+.tf button{min-height:32px;padding:4px 11px;font-size:13px}
+.tf button.on{background:var(--ink);color:var(--bg)}
+.mx{width:36px;padding:0}
+.mbody{position:relative;flex:1;min-height:0}
+#chart{position:absolute;inset:0}
+.mbody iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.leg{position:absolute;left:14px;top:10px;z-index:2;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums;pointer-events:none}
+.leg b{color:var(--ink);font-weight:600;margin:0 8px 0 3px}
+.mft{display:flex;gap:18px;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap;align-items:center;font-size:13px;color:var(--mute)}
+.mft b{color:var(--ink);font-variant-numeric:tabular-nums;margin-left:4px}
+.mft .sp{flex:1}
+.mft a{text-decoration:none}
+.mload{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute)}
+@media(max-width:860px){.zoomhint{display:none}.mbox{height:100%;border-radius:14px}.modal{padding:8px}}
+@media(hover:none){.hov{display:none}}
+@media(prefers-reduced-motion:reduce){.mkr.hot::before,.mkr.hot::after{animation:none}}
 @media(max-width:1180px){.pane.l{width:330px}.pane.r{width:340px}.clk .z2{display:none}}
 @media(max-width:980px){.stats{display:none}}
 @media(max-width:860px){
@@ -149,7 +200,7 @@ h1{font:800 21px/1 "Inter Tight",sans-serif;margin:0;letter-spacing:-.03em;white
  <div><b id="s4">—</b><span>desastres ativos</span></div>
 </div>
 <aside class="pane l glass">
- <div class="tabs" id="wt"><button data-t="news" class="on">Notícias<span id="n1"></span></button><button data-t="quake">Sismos<span id="n2"></span></button><button data-t="nat">Desastres<span id="n3"></span></button></div>
+ <div class="tabs" id="wt"><button data-t="news" class="on">Mundo<span id="n1"></span></button><button data-t="cnews">Cripto<span id="n4"></span></button><button data-t="quake">Sismos<span id="n2"></span></button><button data-t="nat">Desastres<span id="n3"></span></button></div>
  <div class="src" id="src"></div>
  <div class="list" id="wl"><div class="msg">A ligar às agências de notícias…</div></div>
 </aside>
@@ -162,6 +213,15 @@ h1{font:800 21px/1 "Inter Tight",sans-serif;margin:0;letter-spacing:-.03em;white
 </aside>
 </div>
 <div class="card glass" id="card"><button class="cl" id="cx" aria-label="Fechar">×</button><div id="cb"></div></div>
+<div class="hov" id="hov"></div>
+<div class="zoomhint glass" id="zh">Faz zoom no globo para veres o satélite em detalhe</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Gráfico da moeda">
+ <div class="mbox">
+  <div class="mhd"><img id="mimg" alt=""><h2 id="mname">—</h2><div class="mpx" id="mpx"></div><span id="mch"></span><span class="sp"></span><div class="tf" id="tf"><button data-d="1" class="on">24H</button><button data-d="7">7D</button><button data-d="30">30D</button><button data-d="90">90D</button><button data-d="365">1A</button></div><button class="mx" id="mx" aria-label="Fechar gráfico">×</button></div>
+  <div class="mbody" id="mbody"><div class="leg" id="leg"></div><div id="chart"></div><div class="mload" id="mload">A carregar gráfico…</div></div>
+  <div class="mft" id="mft"></div>
+ </div>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.46.2/dist/globe.gl.min.js"></script>
 <script>
@@ -177,15 +237,19 @@ const pct=n=>n==null||isNaN(n)?'<span class="num">—</span>':`<span class="num 
 const spark=(a,up)=>{if(!a||a.length<2)return'<svg></svg>';const s=a.filter((_,i)=>i%3===0||i===a.length-1),mn=Math.min(...s),mx=Math.max(...s),r=mx-mn||1;const pts=s.map((v,i)=>`${(i/(s.length-1)*100).toFixed(1)},${(22-(v-mn)/r*20).toFixed(1)}`).join(' ');return`<svg viewBox="0 0 100 24" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="${up?'#22d38a':'#ff4d67'}" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`};
 async function j(u){const r=await fetch(u);if(!r.ok)throw new Error(r.status);return r.json()}
 
+const strip=x=>String(x||'').replace(/\s*(https?:\/\/\S+|\b[\w-]+(\.[\w-]+)+\/\S*)/g,'').replace(/\s+/g,' ').trim();
+const htmlText=h=>{try{return new DOMParser().parseFromString(String(h||''),'text/html').body.textContent.replace(/\s+/g,' ').trim()}catch(e){return''}};
+
 /* relógios */
 const tick=()=>{const f=z=>new Date().toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit',timeZone:z});$('#c1').textContent=f('Europe/Lisbon');$('#c2').textContent=f('America/New_York');$('#c3').textContent=f('Asia/Tokyo')};
 tick();setInterval(tick,15000);
 
-/* fontes de notícias: contas oficiais no Bluesky, publicadas ao minuto */
-const SRC=[['apnews.com','AP'],['reuters.com','Reuters'],['aljazeera.com','Al Jazeera'],['theguardian.com','Guardian'],['nytimes.com','NYT'],['washingtonpost.com','Washington Post'],['cnn.com','CNN'],['afp.com','AFP'],['france24.com','France 24'],['npr.org','NPR'],['bloomberg.com','Bloomberg'],['decrypt.co','Decrypt'],['watcher.guru','Watcher.Guru']];
-const CRYPTO_SRC=new Set(['decrypt.co','watcher.guru']);
+/* fontes: agências no Bluesky (ao minuto) e sites cripto por RSS */
+const SRC=[['apnews.com','AP'],['reuters.com','Reuters'],['aljazeera.com','Al Jazeera'],['theguardian.com','Guardian'],['nytimes.com','NYT'],['washingtonpost.com','Washington Post'],['cnn.com','CNN'],['afp.com','AFP'],['france24.com','France 24'],['npr.org','NPR'],['bloomberg.com','Bloomberg'],['watcher.guru','Watcher.Guru']];
+const CRYPTO_SRC=new Set(['watcher.guru']);
+const RSS=[['Cointelegraph','https://cointelegraph.com/rss'],['CoinDesk','https://www.coindesk.com/arc/outboundfeeds/rss/'],['Decrypt','https://decrypt.co/feed'],['The Block','https://www.theblock.co/rss.xml'],['CryptoSlate','https://cryptoslate.com/feed/'],['CryptoPotato','https://cryptopotato.com/feed/'],['BeInCrypto','https://beincrypto.com/feed/'],['The Defiant','https://thedefiant.io/api/feed']];
 const SPORTURL=/\/(sports?|football|soccer|athletic|tennis|golf|cricket|formula-?1|motorsport|nfl|nba|mlb|nhl|olympics)\//i;
-const SPORT=/\b(NFL|NBA|NHL|MLB|WNBA|NCAA|Premier League|Champions League|La Liga|Serie A|Bundesliga|World Cup|football|soccer|striker|midfielder|manager|derby|Wimbledon|Ryder Cup|Formula One|F1|tennis|golf|cricket|rugby|boxing|UFC|win over|draw with|beat|beats|Palace|Arsenal|Chelsea|Liverpool|Tottenham|Man United|Manchester City|Real Madrid|Barcelona|Bayern|PSG|Lakers|Yankees|quarterback|touchdown|ruled out|playoffs?|Grand Prix|goalkeeper|innings|Super Bowl|halftime|rebounds|wide receiver)\b/i;
+const SPORT=/\b(NFL|NBA|NHL|MLB|WNBA|NCAA|Premier League|Champions League|La Liga|Serie A|Bundesliga|World Cup|football|soccer|striker|midfielder|derby|Wimbledon|Ryder Cup|Formula One|F1|tennis|golf|cricket|rugby|boxing|UFC|win over|draw with|Palace|Arsenal|Chelsea|Liverpool|Tottenham|Man United|Manchester City|Real Madrid|Bayern|PSG|Lakers|Yankees|quarterback|touchdown|ruled out|playoffs?|Grand Prix|goalkeeper|innings|Super Bowl|halftime|rebounds|wide receiver)\b/i;
 
 /* gazetteer: país, cidade ou gentílico -> coordenadas */
 const P={US:[39,-98],UK:[53.5,-1.5],CA:[56,-106],AU:[-25,134],IN:[22,79],CN:[35,104],JP:[36,138],RU:[56,40],DE:[51,10],FR:[46.5,2.5],IT:[42.5,12.5],ES:[40,-4],PT:[39.5,-8],BR:[-12,-52],MX:[23,-102],AR:[-34,-64],CL:[-33,-71],CO:[4,-73],PE:[-10,-76],VE:[7,-66],ZA:[-29,24],NG:[9,8],KE:[0.5,38],EG:[27,30],ET:[9,40],MA:[32,-6],IL:[31.5,34.9],PS:[31.45,34.4],IR:[32,53],IQ:[33,44],SA:[24,45],AE:[24,54],QA:[25.3,51.2],TR:[39,35],UA:[49,32],PL:[52,19],NL:[52.2,5.5],BE:[50.6,4.6],CH:[46.8,8.2],AT:[47.5,14.5],SE:[62,15],NO:[61,9],DK:[56,10],FI:[64,26],IE:[53,-8],GR:[39,22],RO:[46,25],HU:[47,19],CZ:[49.8,15.5],PK:[30,70],BD:[24,90],LK:[7.8,80.7],NP:[28,84],AF:[34,66],ID:[-2,118],MY:[4,102],SG:[1.35,103.8],PH:[12,122],VN:[16,107],TH:[15,101],KR:[36.5,128],KP:[40,127],TW:[23.7,121],HK:[22.3,114.2],NZ:[-41,174],LB:[33.9,35.9],SY:[35,38],JO:[31,36],YE:[15.5,48],SD:[15,30],SS:[7,30],LY:[27,17],DZ:[28,3],TN:[34,9],CU:[21.5,-79],HT:[19,-72.5],EC:[-1.8,-78],BO:[-17,-65],UY:[-33,-56],KZ:[48,68],GE:[42,43.5],AM:[40,45],AZ:[40.5,47.5],RS:[44,21],BY:[53.7,28],MM:[21,96],KH:[12.5,105],CD:[-3,23],SO:[6,46],ML:[17,-4],NE:[17,9],GT:[15.5,-90],VA:[41.9,12.45],GL:[72,-40],PA:[9,-80],SV:[13.8,-88.9],NI:[12.9,-85],HN:[15,-86.5],DO:[18.7,-70],JM:[18.1,-77.3],UG:[1,32],TZ:[-6,35],RW:[-2,30],ZW:[-19,30],GH:[8,-1],SN:[14.5,-14.5],CM:[6,12],AO:[-12,17.9],MZ:[-18,35],BG:[42.7,25.5],HR:[45.1,15.2],IS:[65,-18],KW:[29.3,47.5],OM:[21,57],BH:[26,50.5],CY:[35,33],EU:[50.85,4.35]};
@@ -196,115 +260,176 @@ for(const[k,v]of Object.entries(T))for(const w of v.split('|')){TERM[w.replace(/
 parts.sort((a,b)=>b.length-a.length);
 const RX=new RegExp('(?<![\\w])('+parts.join('|')+')(?![\\w])');
 const locate=txt=>{const m=RX.exec(txt);if(!m)return null;const k=TERM[m[1].toLowerCase()];return k?{k,ll:P[k]}:null};
+const jit=()=>(Math.random()-.5)*2.2;
 
 /* estado */
-const S={news:[],quake:[],nat:[],top:[],meme:[],trend:[],dex:[],wt:'news',ct:'dex',q:'',src:'all',err:{},seen:new Set(),fresh:0};
+const S={news:[],cnews:[],quake:[],nat:[],top:[],meme:[],trend:[],dex:[],wt:'news',ct:'dex',q:'',src:'all',csrc:'all',err:{},seen:new Set(),fresh:0};
 const L={w:true,q:true,n:true};
 
-/* globo */
-let G=null;const gel=$('#globe');
+/* cartão ao passar o rato */
+const hov=$('#hov');let hovT=null;
+function hover(d,el){
+ clearTimeout(hovT);
+ const th=okUrl(d.thumb);
+ hov.innerHTML=`${th?`<img src="${esc(th)}" alt="" onerror="this.remove()">`:''}<div class="in"><div class="k"><span class="sw" style="background:${esc(d.c)}"></span><b>${esc(d.src||d.kind)}</b><span>há ${esc(ago(d.t))}</span>${d.place?`<span>· ${esc(PN[d.place]||d.place)}</span>`:''}</div><h4>${esc(d.title)}</h4>${d.sub?`<p>${esc(d.sub)}</p>`:''}<div class="hint">Clica para abrir</div></div>`;
+ const r=el.getBoundingClientRect(),W=300,H=hov.offsetHeight||220;
+ let x=r.left+16,y=r.top-H/2;
+ if(x+W>innerWidth-12)x=r.left-W-16;
+ y=Math.max(12,Math.min(innerHeight-H-12,y));
+ hov.style.left=x+'px';hov.style.top=y+'px';hov.classList.add('on');
+}
+const unhover=()=>{hovT=setTimeout(()=>hov.classList.remove('on'),80)};
+
+/* globo: textura noturna ao longe, mapa detalhado em mosaico quando se aproxima */
+const NIGHT='https://cdn.jsdelivr.net/npm/three-globe@2.45.0/example/img/earth-night.jpg';
+const TILE=(x,y,l)=>`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${l}/${y}/${x}`;
+let G=null,tiles=false;const gel=$('#globe');
 try{
  G=new Globe(gel,{animateIn:true})
-  .globeImageUrl('https://cdn.jsdelivr.net/npm/three-globe@2.45.0/example/img/earth-night.jpg')
+  .globeImageUrl(NIGHT)
   .bumpImageUrl('https://cdn.jsdelivr.net/npm/three-globe@2.45.0/example/img/earth-topology.png')
   .backgroundColor('rgba(0,0,0,0)')
-  .showAtmosphere(true).atmosphereColor('#3aa0ff').atmosphereAltitude(.22)
-  .pointLat('lat').pointLng('lng').pointColor('c').pointAltitude('alt').pointRadius('r').pointsMerge(false).pointsTransitionDuration(400)
-  .pointLabel(d=>`<div style="background:rgba(9,13,23,.94);border:1px solid rgba(140,160,200,.25);padding:8px 10px;border-radius:10px;max-width:280px;font:13px/1.35 Inter;color:#eaf0f7"><div style="color:#8b98ad;font-size:12px;margin-bottom:2px">${esc(d.kind)}</div>${esc(d.title)}</div>`)
-  .onPointClick(d=>show(d))
-  .ringLat('lat').ringLng('lng').ringColor(d=>d.rc).ringMaxRadius('rr').ringPropagationSpeed('rs').ringRepeatPeriod('rp')
-  .htmlLat('lat').htmlLng('lng').htmlAltitude(.02)
-  .htmlElement(d=>{const e=document.createElement('div');e.className='lbl';e.textContent=d.src+' · '+d.title;e.onclick=()=>show(d);return e});
- const c=G.controls();c.autoRotate=true;c.autoRotateSpeed=.4;c.enableDamping=true;
- G.pointOfView({lat:25,lng:-15,altitude:window.innerWidth<860?2.25:2.1});
+  .showAtmosphere(true).atmosphereColor('#3aa0ff').atmosphereAltitude(.2)
+  .globeTileEngineMaxLevel(17)
+  .ringLat('lat').ringLng('lng').ringColor(d=>d.rc).ringMaxRadius('rr').ringPropagationSpeed('rs').ringRepeatPeriod('rp').ringAltitude(.002)
+  .htmlLat('lat').htmlLng('lng').htmlAltitude(.004).htmlTransitionDuration(0)
+  .htmlElement(d=>{
+   const e=document.createElement('div');
+   e.className='mkr'+(d.k==='nat'?' sq':'')+(d.hot?' hot':'');
+   e.style.setProperty('--c',d.c);e.style.setProperty('--s',d.size+'px');
+   e.innerHTML='<i></i>'+(d.k==='quake'&&d.mag>=5?`<b>${d.mag.toFixed(1)}</b>`:'');
+   e.onmouseenter=()=>hover(d,e);e.onmouseleave=unhover;
+   e.onclick=ev=>{ev.stopPropagation();hov.classList.remove('on');show(d)};
+   return e})
+  .htmlElementVisibilityModifier((el,v)=>{el.style.opacity=v?1:0;el.style.pointerEvents=v?'auto':'none'})
+  .onZoom(({altitude:a})=>{
+   const c=G.controls();c.autoRotateSpeed=.4*Math.min(1,a/2);c.zoomSpeed=a<.5?.6:1.2;c.rotateSpeed=Math.max(.08,Math.min(1,a/2));
+   if(!tiles&&a<1.05){tiles=true;G.globeTileEngineUrl(TILE);$('#zh').style.display='none'}
+   else if(tiles&&a>1.45){tiles=false;G.globeTileEngineUrl(null);G.globeImageUrl(NIGHT)}
+  });
+ const c=G.controls();c.autoRotate=true;c.autoRotateSpeed=.4;c.enableDamping=true;c.dampingFactor=.08;c.minDistance=100.4;c.maxDistance=900;
+ G.pointOfView({lat:25,lng:-15,altitude:innerWidth<860?2.25:2.1});
  const fit=()=>{G.width(gel.clientWidth);G.height(gel.clientHeight)};
  const gro=new ResizeObserver(fit);gro.observe(gel);
 }catch(e){G=null;console.error(e);gel.insertAdjacentHTML('afterend','<div class="gerr">O globo 3D não arrancou neste dispositivo. As listas continuam a funcionar.</div>')}
 
 function draw(){
  if(!G)return;
- const pts=[];
- if(L.w)pts.push(...S.news.filter(n=>n.lat!=null));
- if(L.q)pts.push(...S.quake);
- if(L.n)pts.push(...S.nat);
- G.pointsData(pts);
+ const now=Date.now(),m=[];
+ if(L.w)m.push(...S.news.filter(n=>n.lat!=null).slice(0,140),...S.cnews.filter(n=>n.lat!=null).slice(0,30));
+ if(L.n)m.push(...S.nat);
+ if(L.q)m.push(...S.quake);
+ for(const d of m)d.hot=d.k==='quake'?d.mag>=4.5:d.k==='news'&&now-d.t<1800e3;
+ G.htmlElementsData(m);
  const rings=[];
- if(L.q)rings.push(...S.quake.filter(d=>d.mag>=4.5));
- if(L.w)rings.push(...S.news.filter(n=>n.lat!=null&&Date.now()-n.t<3600e3).slice(0,12));
+ if(L.q)rings.push(...S.quake.filter(d=>d.mag>=5));
  G.ringsData(rings);
- G.htmlElementsData(L.w&&window.innerWidth>600?S.news.filter(n=>n.lat!=null).slice(0,4):[]);
 }
 function show(d,keep){
- if(G){if(!keep){G.controls().autoRotate=false;$('#rot').textContent='Retomar rotação'}if(d.lat!=null)G.pointOfView({lat:d.lat,lng:d.lng,altitude:1.5},1200)}
- const link=okUrl(d.url);
- $('#cb').innerHTML=`<div style="color:var(--mute);font-size:12px;margin-bottom:4px">${esc(d.kind)}${d.t?' · há '+esc(ago(d.t)):''}${d.place?' · '+esc(PN[d.place]||d.place):''}</div><h3>${esc(d.title)}</h3>${d.sub?`<p>${esc(d.sub)}</p>`:''}<div class="row">${link?`<a class="xl" href="${esc(link)}" target="_blank" rel="noopener">Abrir fonte ↗</a>`:''}<a class="xl" href="${esc(xs(d.xq||d.title.slice(0,90)))}" target="_blank" rel="noopener">Ver reações no X ↗</a></div>`;
+ if(G){if(!keep){G.controls().autoRotate=false;$('#rot').textContent='Retomar rotação'}if(d.lat!=null){const a=G.pointOfView().altitude;G.pointOfView({lat:d.lat,lng:d.lng,altitude:Math.min(a,1.5)},1200)}}
+ const link=okUrl(d.url),th=okUrl(d.thumb);
+ $('#cb').innerHTML=`${th?`<img src="${esc(th)}" alt="" style="width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:10px" onerror="this.remove()">`:''}<div style="color:var(--mute);font-size:12px;margin-bottom:4px">${esc(d.src||d.kind)}${d.t?' · há '+esc(ago(d.t)):''}${d.place?' · '+esc(PN[d.place]||d.place):''}</div><h3>${esc(d.title)}</h3>${d.sub?`<p>${esc(d.sub)}</p>`:''}<div class="row">${link?`<a class="xl" href="${esc(link)}" target="_blank" rel="noopener">Abrir notícia ↗</a>`:''}<a class="xl" href="${esc(xs(d.xq||d.title.slice(0,90)))}" target="_blank" rel="noopener">Reações no X ↗</a>${coinChips(d.title+' '+(d.sub||''))}</div>`;
  $('#card').style.display='block';
 }
 $('#cx').onclick=()=>$('#card').style.display='none';
 
-/* notícias */
+/* notícias do mundo (Bluesky) */
 async function feed([h,name]){
  const d=await j(`https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=${h}&limit=25&filter=posts_no_replies`);
  return(d.feed||[]).filter(f=>!f.reason).map(f=>{
   const p=f.post,r=p.record||{},ex=p.embed?.external||p.embed?.media?.external;
-  const strip=x=>String(x||'').replace(/\s*(https?:\/\/\S+|\b[\w-]+(\.[\w-]+)+\/\S*)/g,'').replace(/\s+/g,' ').trim();
-  const text=strip(r.text);
-  const title=strip(ex?.title)||text;
+  const text=strip(r.text),title=strip(ex?.title)||text;
   const body=text&&text!==title?text:(ex?.description||'');
-  const loc=locate(title+' '+body);
-  const t=Date.parse(r.createdAt||p.indexedAt);
-  const id=p.uri;
-  return{id,kind:'Notícia · '+name,src:name,h,av:p.author?.avatar,title,sub:body.slice(0,240),thumb:ex?.thumb||p.embed?.images?.[0]?.thumb,url:ex?.uri||`https://bsky.app/profile/${h}/post/${id.split('/').pop()}`,t,crypto:CRYPTO_SRC.has(h),place:loc?.k,lat:loc?loc.ll[0]+(Math.random()-.5)*2:null,lng:loc?loc.ll[1]+(Math.random()-.5)*2:null,c:'#49c6ff',alt:.06,r:.3,rc:k=>`rgba(73,198,255,${1-k})`,rr:3,rs:1.5,rp:2200}
+  const loc=locate(title+' '+body),t=Date.parse(r.createdAt||p.indexedAt),id=p.uri,cr=CRYPTO_SRC.has(h);
+  return{id,k:'news',kind:'Notícia',src:name,h,av:p.author?.avatar,title,sub:body.slice(0,260),thumb:ex?.thumb||p.embed?.images?.[0]?.thumb,url:ex?.uri||`https://bsky.app/profile/${h}/post/${id.split('/').pop()}`,t,crypto:cr,place:loc?.k,lat:loc?loc.ll[0]+jit():null,lng:loc?loc.ll[1]+jit():null,c:cr?'#f5c451':'#49c6ff',size:9}
  }).filter(n=>n.title&&!isNaN(n.t)&&!SPORT.test(n.title)&&!SPORTURL.test(n.url));
 }
-let firstNews=true;
+let firstNews=true,bskyCrypto=[];
+const keepPos=(arr,old)=>{const o=new Map(old.map(n=>[n.id,n]));for(const n of arr){const x=o.get(n.id);if(x){n.lat=x.lat;n.lng=x.lng}}return arr};
 async function news(){
  const res=await Promise.allSettled(SRC.map(feed));
  const all=res.flatMap(r=>r.status==='fulfilled'?r.value:[]);
  if(!all.length)throw new Error('sem notícias');
- const old=new Map(S.news.map(n=>[n.id,n]));
- S.news=all.map(n=>{const o=old.get(n.id);if(o){n.lat=o.lat;n.lng=o.lng}return n}).sort((a,b)=>b.t-a.t).slice(0,250);
+ S.news=keepPos(all.filter(n=>!n.crypto),S.news).sort((a,b)=>b.t-a.t).slice(0,250);
+ bskyCrypto=all.filter(n=>n.crypto);mergeCrypto();
  let fresh=0;for(const n of S.news){if(!S.seen.has(n.id)){if(!firstNews)fresh++;S.seen.add(n.id)}}
  firstNews=false;
  if(fresh&&document.hidden){S.fresh+=fresh;document.title=`(${S.fresh}) Globo ao Vivo`}
  tape();
 }
+/* notícias cripto (RSS via rss2json) */
+let rssItems=[];
+async function cryptoNews(){
+ const res=await Promise.allSettled(RSS.map(async([name,u])=>{
+  const d=await j('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(u));
+  if(d.status!=='ok')throw new Error(d.message);
+  return d.items.map(it=>{const title=htmlText(it.title),sub=htmlText(it.description).slice(0,260),t=Date.parse(String(it.pubDate).replace(' ','T')+'Z'),loc=locate(title);
+   return{id:it.link||it.guid,k:'news',kind:'Notícia cripto',src:name,title,sub,thumb:it.thumbnail||it.enclosure?.link,url:it.link,t,crypto:true,place:loc?.k,lat:loc?loc.ll[0]+jit():null,lng:loc?loc.ll[1]+jit():null,c:'#f5c451',size:9}})
+ }));
+ const all=res.flatMap(r=>r.status==='fulfilled'?r.value:[]);
+ if(!all.length)throw new Error('rss vazio');
+ rssItems=all;mergeCrypto();
+}
+function mergeCrypto(){
+ const seen=new Set();
+ S.cnews=keepPos([...rssItems,...bskyCrypto].filter(n=>n.title&&!isNaN(n.t)&&!seen.has(n.title.toLowerCase().slice(0,60))&&seen.add(n.title.toLowerCase().slice(0,60))),S.cnews).sort((a,b)=>b.t-a.t).slice(0,200);
+}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){S.fresh=0;document.title='Globo ao Vivo'}});
 function tape(){
- const top=S.news.filter(n=>!n.crypto).slice(0,18);
+ const top=S.news.slice(0,18);
  if(!top.length)return;
  const html=top.map((n,i)=>`<a data-i="${i}"><b>${esc(n.src)}</b>${esc(n.title)}</a>`).join('');
  $('#mv').innerHTML=html+html;
  $('#mv').onclick=e=>{const a=e.target.closest('a[data-i]');if(a)show(top[+a.dataset.i])};
 }
-$('#src').innerHTML=[['all','Todas'],['crypto','Cripto'],...SRC.filter(s=>!CRYPTO_SRC.has(s[0])).map(s=>[s[0],s[1]])].map(([k,n],i)=>`<button data-s="${esc(k)}" class="${i?'':'on'}">${esc(n)}</button>`).join('');
-$('#src').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.src=b.dataset.s;for(const x of $('#src').children)x.classList.toggle('on',x===b);worldList()};
+function chips(){
+ const k=S.wt;
+ if(k!=='news'&&k!=='cnews'){$('#src').style.display='none';return}
+ $('#src').style.display='';
+ const list=k==='news'?SRC.filter(s=>!CRYPTO_SRC.has(s[0])).map(s=>[s[0],s[1]]):[...RSS.map(r=>[r[0],r[0]]),['Watcher.Guru','Watcher.Guru']];
+ const cur=k==='news'?S.src:S.csrc;
+ $('#src').innerHTML=[['all','Todas'],...list].map(([v,n])=>`<button data-s="${esc(v)}" class="${v===cur?'on':''}">${esc(n)}</button>`).join('');
+}
+$('#src').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(S.wt==='news')S.src=b.dataset.s;else S.csrc=b.dataset.s;chips();worldList()};
+
+/* moedas mencionadas numa notícia -> botão para o gráfico */
+function coinChips(txt){
+ if(!S.top.length)return'';
+ const found=[];
+ for(const c of S.top.slice(0,40)){
+  const re=new RegExp('(^|[^\\w$])(\\$?'+c.sym.replace(/[^\w]/g,'')+'|'+c.name.replace(/[^\w ]/g,'')+')(?![\\w])',c.sym.length<=3?'':'i');
+  if(c.sym.length>=2&&re.test(txt))found.push(c);
+  if(found.length>=3)break;
+ }
+ return found.length?`<span class="coins">${found.map(c=>`<button class="coin" data-coin="${esc(c.id)}">${esc(c.sym)} ↗</button>`).join('')}</span>`:'';
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-coin]');if(!b)return;e.stopPropagation();const c=S.top.find(x=>x.id===b.dataset.coin);if(c)openChart(c)},true);
 
 /* sismos e desastres */
 async function quakes(){
  const d=await j('https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson');
- S.quake=d.features.map(f=>{const m=f.properties.mag||0,[lng,lat,dep]=f.geometry.coordinates;const col=m>=6?'#ff2e4d':m>=4.5?'#ff6a3d':'#ffa45c';return{kind:'Sismo · M'+m.toFixed(1),mag:m,lat,lng,c:col,alt:Math.max(.01,m/45),r:.12+m*.06,rc:k=>`rgba(255,90,60,${1-k})`,rr:m*1.5,rs:2.5,rp:1100,title:f.properties.place||'Sismo',sub:`Magnitude ${m.toFixed(1)} a ${dep.toFixed(0)} km de profundidade.`,url:f.properties.url,xq:'earthquake '+(f.properties.place||''),t:f.properties.time}}).sort((a,b)=>b.t-a.t);
+ S.quake=d.features.map(f=>{const m=f.properties.mag||0,[lng,lat,dep]=f.geometry.coordinates;const col=m>=6?'#ff2e4d':m>=4.5?'#ff6a3d':'#ffa45c';return{k:'quake',kind:'Sismo · M'+m.toFixed(1),src:'Sismo M'+m.toFixed(1),mag:m,lat,lng,c:col,size:Math.round(6+m*2.2),rc:k=>`rgba(255,90,60,${1-k})`,rr:m*1.6,rs:2.5,rp:1300,title:f.properties.place||'Sismo',sub:`Magnitude ${m.toFixed(1)} a ${dep.toFixed(0)} km de profundidade.`,url:f.properties.url,xq:'earthquake '+(f.properties.place||''),t:f.properties.time}}).sort((a,b)=>b.t-a.t);
 }
 const NC={wildfires:['#ff8a1f','Incêndio'],severeStorms:['#b689ff','Tempestade'],volcanoes:['#ff3d7f','Vulcão'],seaLakeIce:['#a8ecff','Gelo'],floods:['#3d8bff','Cheia'],drought:['#d6a64f','Seca'],dustHaze:['#c9b28a','Poeira'],landslides:['#b07a45','Deslizamento'],snow:['#ffffff','Neve'],tempExtremes:['#ffd23d','Temperatura extrema'],manmade:['#c0c0c0','Origem humana'],waterColor:['#3dd6c9','Cor da água'],earthquakes:['#ff6a3d','Sismo']};
 async function natural(){
  const d=await j('https://eonet.gsfc.nasa.gov/api/v3/events?status=open&days=30&limit=400');
- S.nat=d.events.map(e=>{const g=e.geometry[e.geometry.length-1];let c=g.coordinates;while(Array.isArray(c[0]))c=c[0];const cat=e.categories[0]?.id||'';const[col,nm]=NC[cat]||['#f5c451',e.categories[0]?.title||'Evento'];return{kind:nm,cat,lat:c[1],lng:c[0],c:col,alt:.025,r:.32,title:e.title,sub:`${nm} ativo, última atualização há ${ago(Date.parse(g.date))}.`,url:e.sources[0]?.url||e.link,t:Date.parse(g.date)}}).filter(d=>!isNaN(d.lat)).sort((a,b)=>b.t-a.t);
+ S.nat=d.events.map(e=>{const g=e.geometry[e.geometry.length-1];let c=g.coordinates;while(Array.isArray(c[0]))c=c[0];const cat=e.categories[0]?.id||'';const[col,nm]=NC[cat]||['#f5c451',e.categories[0]?.title||'Evento'];return{k:'nat',kind:nm,src:nm,cat,lat:c[1],lng:c[0],c:col,size:10,title:e.title,sub:`${nm} ativo, última atualização há ${ago(Date.parse(g.date))}.`,url:e.sources[0]?.url||e.link,t:Date.parse(g.date)}}).filter(d=>!isNaN(d.lat)).sort((a,b)=>b.t-a.t);
 }
 
 function worldList(){
  const k=S.wt;
- $('#src').style.display=k==='news'?'':'none';
  let a=S[k];
- if(k==='news'&&S.src!=='all')a=a.filter(n=>S.src==='crypto'?n.crypto:n.h===S.src);
- $('#n1').textContent=S.news.length||'';$('#n2').textContent=S.quake.length||'';$('#n3').textContent=S.nat.length||'';
+ if(k==='news'&&S.src!=='all')a=a.filter(n=>n.h===S.src);
+ if(k==='cnews'&&S.csrc!=='all')a=a.filter(n=>n.src===S.csrc);
+ $('#n1').textContent=S.news.length||'';$('#n2').textContent=S.quake.length||'';$('#n3').textContent=S.nat.length||'';$('#n4').textContent=S.cnews.length||'';
  if(!a.length){$('#wl').innerHTML=`<div class="msg">${S.err[k]?'Esta fonte não respondeu. Volto a tentar sozinho dentro de um minuto.':'A carregar…'}</div>`;return}
  const rows=a.slice(0,150);
- if(k==='news')$('#wl').innerHTML=rows.map((n,i)=>{const av=okUrl(n.av),th=okUrl(n.thumb),isNew=Date.now()-n.t<900e3;return`<div class="nw" data-i="${i}">${av?`<img class="av" src="${esc(av)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`:'<span class="av"></span>'}<div><div class="h"><b>${esc(n.src)}</b><span>há ${esc(ago(n.t))}</span>${isNew?'<span class="new">NOVO</span>':''}</div><p>${esc(n.title)}</p><div class="ft">${n.place?`<span class="pin">● ${esc(PN[n.place]||n.place)}</span>`:''}<a class="xl" href="${esc(xs(n.title.slice(0,90)))}" target="_blank" rel="noopener">Ver no X ↗</a></div></div>${th?`<img class="th" src="${esc(th)}" alt="" loading="lazy" onerror="this.remove()">`:'<span></span>'}</div>`}).join('');
+ if(k==='news'||k==='cnews')$('#wl').innerHTML=rows.map((n,i)=>{const av=okUrl(n.av),th=okUrl(n.thumb),isNew=Date.now()-n.t<900e3;return`<div class="nw" data-i="${i}">${av?`<img class="av" src="${esc(av)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`:`<span class="av" style="display:grid;place-items:center;font:700 13px 'Inter Tight';color:${n.c}">${esc(n.src[0])}</span>`}<div><div class="h"><b>${esc(n.src)}</b><span>há ${esc(ago(n.t))}</span>${isNew?'<span class="new">NOVO</span>':''}</div><p>${esc(n.title)}</p><div class="ft">${n.place?`<span class="pin">● ${esc(PN[n.place]||n.place)}</span>`:''}${k==='cnews'?coinChips(n.title):''}<a class="xl" href="${esc(xs(n.title.slice(0,90)))}" target="_blank" rel="noopener">Ver no X ↗</a></div></div>${th?`<img class="th" src="${esc(th)}" alt="" loading="lazy" onerror="this.remove()">`:'<span></span>'}</div>`}).join('');
  else $('#wl').innerHTML=rows.map((d,i)=>`<div class="ev" data-i="${i}"><span class="mg" style="background:${d.c}22;color:${d.c}">${k==='quake'?d.mag.toFixed(1):'●'}</span><div><div>${esc(d.title)}</div><small>${esc(k==='quake'?'há '+ago(d.t):d.kind+' · '+ago(d.t))}</small></div><a class="xl" href="${esc(xs(d.xq||d.title))}" target="_blank" rel="noopener">X ↗</a></div>`).join('');
- $('#wl').dataset.k=k;$('#wl')._rows=rows;
+ $('#wl')._rows=rows;
 }
-$('#wl').addEventListener('click',e=>{if(e.target.closest('a'))return;const r=e.target.closest('[data-i]');if(r)show($('#wl')._rows[+r.dataset.i])});
-$('#wt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.wt=b.dataset.t;for(const x of $('#wt').children)x.classList.toggle('on',x===b);worldList()});
+$('#wl').addEventListener('click',e=>{if(e.target.closest('a,button'))return;const r=e.target.closest('[data-i]');if(r)show($('#wl')._rows[+r.dataset.i])});
+$('#wt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.wt=b.dataset.t;for(const x of $('#wt').children)x.classList.toggle('on',x===b);chips();worldList()});
 function stats(){
  $('#s1').textContent=S.news.filter(n=>Date.now()-n.t<3600e3).length||'—';
  $('#s2').textContent=S.quake.length||'—';
@@ -313,14 +438,15 @@ function stats(){
  $('#s4').textContent=S.nat.length||'—';
 }
 
-/* cripto */
+/* mercados */
 const CG='https://api.coingecko.com/api/v3';
-const mapCG=c=>({name:c.name,sym:c.symbol.toUpperCase(),img:c.image,p:c.current_price,ch:c.price_change_percentage_24h,mc:c.market_cap,v:c.total_volume,sp:c.sparkline_in_7d?.price,url:`https://www.coingecko.com/en/coins/${c.id}`});
+const mapCG=c=>({id:c.id,name:c.name,sym:c.symbol.toUpperCase(),img:c.image,p:c.current_price,ch:c.price_change_percentage_24h,mc:c.market_cap,v:c.total_volume,rank:c.market_cap_rank,sp:c.sparkline_in_7d?.price,url:`https://www.coingecko.com/en/coins/${c.id}`});
 async function markets(){
  const d=await j(`${CG}/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=50&sparkline=true`);
  S.top=d.map(mapCG);
- $('#tiles').innerHTML=['btc','eth','sol'].map(s=>{const c=d.find(x=>x.symbol===s);if(!c)return'';const up=(c.price_change_percentage_24h||0)>=0;return`<div class="tile"><div class="n"><span>${s.toUpperCase()}</span>${pct(c.price_change_percentage_24h)}</div><b>${price(c.current_price)}</b>${spark(c.sparkline_in_7d?.price,up)}</div>`}).join('');
+ $('#tiles').innerHTML=['btc','eth','sol'].map(s=>{const c=S.top.find(x=>x.sym.toLowerCase()===s);if(!c)return'';return`<div class="tile" data-id="${esc(c.id)}" style="cursor:pointer"><div class="n"><span>${s.toUpperCase()}</span>${pct(c.ch)}</div><b>${price(c.p)}</b>${spark(c.sp,(c.ch||0)>=0)}</div>`}).join('');
 }
+$('#tiles').onclick=e=>{const t=e.target.closest('[data-id]');if(t)openChart(S.top.find(c=>c.id===t.dataset.id))};
 async function global(){
  const g=(await j(`${CG}/global`)).data;
  $('#gcap').textContent=usd(g.total_market_cap.usd);
@@ -330,7 +456,7 @@ async function global(){
 async function memes(){S.meme=(await j(`${CG}/coins/markets?vs_currency=usd&category=meme-token&order=volume_desc&per_page=50&sparkline=true`)).map(mapCG)}
 async function trending(){
  const num=s=>parseFloat(String(s??'').replace(/[$,]/g,''));
- S.trend=(await j(`${CG}/search/trending`)).coins.map(({item:c})=>({name:c.name,sym:c.symbol.toUpperCase(),img:c.small||c.thumb,p:c.data?.price,ch:c.data?.price_change_percentage_24h?.usd,mc:num(c.data?.market_cap),v:num(c.data?.total_volume),spImg:c.data?.sparkline,rank:c.market_cap_rank,url:`https://www.coingecko.com/en/coins/${c.id}`}));
+ S.trend=(await j(`${CG}/search/trending`)).coins.map(({item:c})=>({id:c.id,name:c.name,sym:c.symbol.toUpperCase(),img:c.small||c.thumb,p:c.data?.price,ch:c.data?.price_change_percentage_24h?.usd,mc:num(c.data?.market_cap),v:num(c.data?.total_volume),spImg:c.data?.sparkline,rank:c.market_cap_rank,url:`https://www.coingecko.com/en/coins/${c.id}`}));
 }
 async function dex(){
  const boosts=await j('https://api.dexscreener.com/token-boosts/top/v1');
@@ -341,7 +467,7 @@ async function dex(){
    try{
     const pairs=await j(`https://api.dexscreener.com/tokens/v1/${ch}/${ads.slice(i,i+30).join(',')}`);
     const best={};for(const p of pairs){const a=p.baseToken.address;if(!best[a]||(p.liquidity?.usd||0)>(best[a].liquidity?.usd||0))best[a]=p}
-    for(const p of Object.values(best)){const b=boosts.find(x=>x.tokenAddress===p.baseToken.address);out.push({name:p.baseToken.name,sym:p.baseToken.symbol,img:p.info?.imageUrl||b?.icon,p:+p.priceUsd,ch:p.priceChange?.h24,h1:p.priceChange?.h1,mc:p.marketCap||p.fdv,v:p.volume?.h24,liq:p.liquidity?.usd,chain:ch,age:p.pairCreatedAt,url:p.url})}
+    for(const p of Object.values(best)){const b=boosts.find(x=>x.tokenAddress===p.baseToken.address);out.push({id:'dex:'+p.pairAddress,name:p.baseToken.name,sym:p.baseToken.symbol,img:p.info?.imageUrl||b?.icon,p:+p.priceUsd,ch:p.priceChange?.h24,h1:p.priceChange?.h1,mc:p.marketCap||p.fdv,v:p.volume?.h24,liq:p.liquidity?.usd,chain:ch,pair:p.pairAddress,age:p.pairCreatedAt,url:p.url})}
    }catch(e){}
   }
  }));
@@ -352,34 +478,86 @@ function cryptoList(){
  const q=S.q.toLowerCase(),k=S.ct;
  const a=S[k].filter(c=>!q||c.name.toLowerCase().includes(q)||c.sym.toLowerCase().includes(q));
  if(!a.length){$('#cl').innerHTML=`<div class="msg">${S.err[k]?'A API não respondeu ou atingiu o limite de pedidos. Volto a tentar sozinho.':S.q?'Nenhuma moeda corresponde ao filtro.':'A carregar…'}</div>`;return}
- $('#cl').innerHTML=a.map(c=>{
+ $('#cl').innerHTML=a.map((c,i)=>{
   const img=okUrl(c.img)?`<img class="ic" src="${esc(c.img)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`:'<span class="ic"></span>';
   const meta=k==='dex'?`${esc(c.chain)} · liq ${usd(c.liq)} · vol ${usd(c.v)}${c.age?' · '+ago(c.age):''}`:`mcap ${usd(c.mc)} · vol ${usd(c.v)}${c.rank?' · #'+c.rank:''}`;
   const sp=c.sp?spark(c.sp,(c.ch||0)>=0):okUrl(c.spImg)?`<img class="sp" src="${esc(c.spImg)}" alt="">`:k==='dex'&&c.h1!=null?`<small class="num" style="font-size:12px;line-height:1.3"><span style="color:var(--mute);font-weight:400">1 h</span><br>${pct(c.h1)}</small>`:'<span></span>';
-  const link=okUrl(c.url);
-  return`<div class="cr">${img}<div><a href="${esc(link||'#')}" target="_blank" rel="noopener"><b>${esc(c.sym)}</b> <span style="color:var(--mute)">${esc(c.name)}</span></a><small>${meta}</small></div>${sp}<div class="num">${price(c.p)}<small>${pct(c.ch)} <a class="xl" href="${esc(xs('$'+c.sym))}" target="_blank" rel="noopener">X</a></small></div></div>`}).join('');
+  return`<div class="cr" data-i="${i}" title="Abrir gráfico">${img}<div><b>${esc(c.sym)}</b> <span style="color:var(--mute)">${esc(c.name)}</span><small>${meta}</small></div>${sp}<div class="num">${price(c.p)}<small>${pct(c.ch)} <a class="xl" href="${esc(xs('$'+c.sym))}" target="_blank" rel="noopener">X</a></small></div></div>`}).join('');
+ $('#cl')._rows=a;
 }
+$('#cl').addEventListener('click',e=>{if(e.target.closest('a'))return;const r=e.target.closest('[data-i]');if(r)openChart($('#cl')._rows[+r.dataset.i])});
 $('#ct').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.ct=b.dataset.t;for(const x of $('#ct').children)x.classList.toggle('on',x===b);cryptoList()});
 $('#q').addEventListener('input',e=>{S.q=e.target.value;cryptoList()});
+
+/* gráfico de velas */
+let LWC=null,chart=null,series=null,cur=null,days=1,reqN=0;
+const loadLWC=()=>LWC||(LWC=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)}));
+const prec=p=>p>=1000?2:p>=1?3:Math.min(10,Math.ceil(-Math.log10(p))+3);
+async function openChart(c){
+ if(!c)return;
+ cur=c;$('#modal').classList.add('on');document.body.style.overflow='hidden';
+ $('#mimg').src=okUrl(c.img)||'';$('#mimg').style.visibility=okUrl(c.img)?'visible':'hidden';
+ $('#mname').innerHTML=`${esc(c.sym)}<span>${esc(c.name)}</span>`;$('#mpx').textContent=price(c.p);$('#mch').innerHTML=pct(c.ch);
+ const isDex=!!c.pair;
+ $('#tf').style.display=isDex?'none':'';
+ $('#mft').innerHTML=`<span>Cap. mercado<b>${usd(c.mc)}</b></span><span>Volume 24 h<b>${usd(c.v)}</b></span>${c.liq?`<span>Liquidez<b>${usd(c.liq)}</b></span>`:''}${c.rank?`<span>Ranking<b>#${esc(c.rank)}</b></span>`:''}<span class="sp"></span><a class="xl" href="${esc(okUrl(c.url)||'#')}" target="_blank" rel="noopener">${isDex?'DexScreener':'CoinGecko'} ↗</a><a class="xl" href="${esc(xs('$'+c.sym))}" target="_blank" rel="noopener">$${esc(c.sym)} no X ↗</a>`;
+ $('#leg').textContent='';
+ const old=$('#mbody iframe');if(old)old.remove();
+ if(isDex){
+  $('#chart').style.display='none';$('#mload').style.display='none';
+  const f=document.createElement('iframe');f.title='Gráfico DexScreener';f.src=`https://dexscreener.com/${encodeURIComponent(c.chain)}/${encodeURIComponent(c.pair)}?embed=1&theme=dark&trades=0&info=0&chartTheme=dark&chartStyle=1&chartType=usd&interval=5`;
+  $('#mbody').appendChild(f);return;
+ }
+ $('#chart').style.display='';
+ loadCandles();
+}
+async function loadCandles(){
+ const n=++reqN,c=cur;
+ $('#mload').style.display='grid';$('#mload').textContent='A carregar gráfico…';
+ try{
+  await loadLWC();
+  const raw=await j(`${CG}/coins/${encodeURIComponent(c.id)}/ohlc?vs_currency=usd&days=${days}`);
+  if(n!==reqN)return;
+  const m=new Map();for(const[t,o,h,l,cl]of raw)m.set(Math.floor(t/1000),{time:Math.floor(t/1000),open:o,high:h,low:l,close:cl});
+  const data=[...m.values()].sort((a,b)=>a.time-b.time);
+  if(!data.length)throw new Error('sem dados');
+  if(!chart){
+   chart=LightweightCharts.createChart($('#chart'),{autoSize:true,layout:{background:{type:'solid',color:'#070b14'},textColor:'#8b98ad',fontFamily:'Inter, system-ui, sans-serif'},grid:{vertLines:{color:'rgba(140,160,200,.07)'},horzLines:{color:'rgba(140,160,200,.07)'}},rightPriceScale:{borderVisible:false,scaleMargins:{top:.12,bottom:.08}},timeScale:{borderVisible:false,timeVisible:true,secondsVisible:false},crosshair:{mode:0,vertLine:{color:'rgba(234,240,247,.35)',labelBackgroundColor:'#1b2537'},horzLine:{color:'rgba(234,240,247,.35)',labelBackgroundColor:'#1b2537'}},localization:{locale:'pt-PT'}});
+   series=chart.addCandlestickSeries({upColor:'#22d38a',downColor:'#ff4d67',borderVisible:false,wickUpColor:'#22d38a',wickDownColor:'#ff4d67'});
+   chart.subscribeCrosshairMove(p=>{const d=p&&p.seriesData&&p.seriesData.get(series);if(!d){$('#leg').textContent='';return}$('#leg').innerHTML=`A<b>${price(d.open)}</b>M<b>${price(d.high)}</b>m<b>${price(d.low)}</b>F<b>${price(d.close)}</b>`});
+  }
+  const pr=prec(data[data.length-1].close);
+  series.applyOptions({priceFormat:{type:'price',precision:pr,minMove:1/10**pr}});
+  series.setData(data);chart.timeScale().fitContent();
+  $('#mload').style.display='none';
+ }catch(e){if(n===reqN){$('#mload').style.display='grid';$('#mload').textContent=String(e.message)==='429'?'Limite de pedidos do CoinGecko atingido. Tenta outra vez dentro de um minuto.':'Não foi possível carregar o gráfico.'}}
+}
+$('#tf').onclick=e=>{const b=e.target.closest('button');if(!b)return;days=+b.dataset.d;for(const x of $('#tf').children)x.classList.toggle('on',x===b);loadCandles()};
+const closeModal=()=>{$('#modal').classList.remove('on');document.body.style.overflow='';const f=$('#mbody iframe');if(f)f.remove()};
+$('#mx').onclick=closeModal;
+$('#modal').onclick=e=>{if(e.target===e.currentTarget)closeModal()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();$('#card').style.display='none'}});
 
 /* controlos */
 for(const[id,k]of[['#lw','w'],['#lq','q'],['#ln','n']])$(id).onclick=e=>{L[k]=!L[k];e.currentTarget.setAttribute('aria-pressed',L[k]);draw()};
 $('#rot').onclick=()=>{if(!G)return;const c=G.controls();c.autoRotate=!c.autoRotate;$('#rot').textContent=c.autoRotate?'Parar rotação':'Retomar rotação'};
 let tvT=null,tvI=0;
 $('#tv').onclick=e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);clearInterval(tvT);
- if(on){const step=()=>{const a=S.news.filter(n=>n.lat!=null).slice(0,15);if(a.length){show(a[tvI++%a.length],true)}};step();tvT=setInterval(step,9000)}};
+ if(on){const step=()=>{const a=S.news.filter(n=>n.lat!=null).slice(0,15);if(a.length)show(a[tvI++%a.length],true)};step();tvT=setInterval(step,9000)}};
 
-/* ciclos: notícias 60 s, cripto 90 s, sismos e desastres 5 min */
+/* ciclos: notícias 60 s, cripto 90 s, notícias cripto 3 min, sismos e desastres 5 min */
 async function run(tasks,after){
  await Promise.all(tasks.map(([k,f])=>f().then(()=>S.err[k]=false).catch(e=>{S.err[k]=true;console.warn(k,e)})));
  after();
 }
-const world=()=>run([['quake',quakes],['nat',natural]],()=>{draw();worldList();stats()});
-const newsLoop=()=>run([['news',news]],()=>{draw();worldList();stats()});
-const crypto=()=>run([['top',markets],['g',global],['meme',memes],['trend',trending],['dex',dex]],cryptoList);
-newsLoop();world();crypto();
-setInterval(newsLoop,60000);setInterval(world,300000);setInterval(crypto,90000);
-setInterval(()=>{if(S.wt==='news')worldList()},30000);
+const refresh=()=>{draw();worldList();stats()};
+const world=()=>run([['quake',quakes],['nat',natural]],refresh);
+const newsLoop=()=>run([['news',news]],refresh);
+const cNewsLoop=()=>run([['cnews',cryptoNews]],refresh);
+const crypto=()=>run([['top',markets],['g',global],['meme',memes],['trend',trending],['dex',dex]],()=>{cryptoList();if(S.wt==='cnews')worldList()});
+chips();newsLoop();cNewsLoop();world();crypto();
+setInterval(newsLoop,60000);setInterval(cNewsLoop,180000);setInterval(world,300000);setInterval(crypto,90000);
+setInterval(()=>{if(S.wt==='news'||S.wt==='cnews')worldList()},30000);
 }
 </script>
 </body>
